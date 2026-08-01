@@ -36,17 +36,22 @@ Add `NNLog` to the dependencies of the target that uses it.
 import NNLog
 
 NNLog("message")
+NNLog("tap -> \(indexPath)")
 NNLog("value: %@", value)
 NNLog("count: %ld, progress: %.1f", count, progress)
 ```
 
-The function accepts the same format specifiers and `CVarArg` values as `NSLog`, including `%@`, `%ld`, and `%f`.
+Plain strings and Swift string interpolation are written as-is. Percent signs in an
+interpolated value are treated as text.
+
+When additional arguments are supplied, the function accepts the same format specifiers
+and `CVarArg` values as `NSLog`, including `%@`, `%ld`, and `%f`.
 
 ## Build behavior
 
 | Build condition | Behavior |
 | --- | --- |
-| `DEBUG` is defined | Writes the formatted message through `NSLogv` |
+| `DEBUG` is defined | Writes the message through `NSLog` or `NSLogv` |
 | `DEBUG` is not defined | Does not write a log |
 
 Release builds still evaluate expressions passed as arguments before calling `NNLog`. Avoid expensive operations or side effects inside logging arguments. Do not include secrets or personal information in log messages solely on the assumption that a build is configured correctly.

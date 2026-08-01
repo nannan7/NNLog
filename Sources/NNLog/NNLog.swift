@@ -5,6 +5,18 @@
 
 import Foundation
 
+/// Writes a message when the `DEBUG` compilation condition is defined.
+///
+/// Use this overload for plain strings and Swift string interpolation.
+/// Percent signs in the resulting message are treated as text rather than format specifiers.
+///
+/// - Parameter message: The message to write.
+public func NNLog(_ message: String) {
+#if DEBUG
+    NSLog("%@", message)
+#endif
+}
+
 /// Writes an `NSLog`-compatible message when the `DEBUG` compilation condition is defined.
 ///
 /// When `DEBUG` is not defined, this function does not write a log. Expressions passed as
