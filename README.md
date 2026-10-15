@@ -1,6 +1,6 @@
 # NNLog
 
-`NNLog` is a small Swift package that provides an `NSLog`-compatible global logging function. It writes logs in Debug builds and remains silent in Release builds.
+`NNLog` is a small Swift package that provides an `NSLog`-compatible global logging function. It writes logs in Debug builds and remains silent in Release builds. For diagnostics that must also be available in Release builds, it provides `NNLogAlways`.
 
 The package has no third-party dependencies.
 
@@ -23,7 +23,7 @@ To use NNLog from another `Package.swift` file:
 dependencies: [
     .package(
         url: "https://github.com/nannan7/NNLog.git",
-        from: "1.0.0"
+        from: "1.1.0"
     )
 ]
 ```
@@ -47,12 +47,25 @@ interpolated value are treated as text.
 When additional arguments are supplied, the function accepts the same format specifiers
 and `CVarArg` values as `NSLog`, including `%@`, `%ld`, and `%f`.
 
+### Logging in Release builds
+
+```swift
+NNLogAlways("load failed: \(error)")
+```
+
+`NNLogAlways` writes the message in both Debug and Release builds. It accepts a single
+string only; percent signs in the message are treated as text.
+
+- Do not include secrets or personal information, because the message is written in
+  Release builds.
+- Unified logging may truncate long messages. Split long content into multiple calls.
+
 ## Build behavior
 
-| Build condition | Behavior |
-| --- | --- |
-| `DEBUG` is defined | Writes the message through `NSLog` or `NSLogv` |
-| `DEBUG` is not defined | Does not write a log |
+| Function | `DEBUG` is defined | `DEBUG` is not defined |
+| --- | --- | --- |
+| `NNLog` | Writes the message through `NSLog` or `NSLogv` | Does not write a log |
+| `NNLogAlways` | Writes the message through `NSLog` | Writes the message through `NSLog` |
 
 Release builds still evaluate expressions passed as arguments before calling `NNLog`. Avoid expensive operations or side effects inside logging arguments. Do not include secrets or personal information in log messages solely on the assumption that a build is configured correctly.
 

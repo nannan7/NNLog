@@ -30,3 +30,20 @@ public func NNLog(_ format: String, _ args: CVarArg...) {
     withVaList(args) { NSLogv(format, $0) }
 #endif
 }
+
+/// Writes a message regardless of the `DEBUG` compilation condition.
+///
+/// Unlike `NNLog(_:)`, this function also writes in Release builds. Use it only for
+/// diagnostics that must be available in Release builds.
+///
+/// Percent signs in the message are treated as text rather than format specifiers.
+///
+/// - Important: Do not include secrets or personal information in the message,
+///   because it is written in Release builds.
+/// - Note: Unified logging may truncate long messages. Split long content into
+///   multiple calls on the caller's side.
+///
+/// - Parameter message: The message to write.
+public func NNLogAlways(_ message: String) {
+    NSLog("%@", message)
+}
